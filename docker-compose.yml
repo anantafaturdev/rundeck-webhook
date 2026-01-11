@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  rundeck-webhook:
+    image: rundeck-webhook:latest
+    container_name: rundeck-webhook
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:3005:3005"
+    volumes:
+      - ./logs:/app/logs
